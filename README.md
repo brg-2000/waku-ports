@@ -1,3 +1,28 @@
+# Celeste Pack for Waku
+
+Community enhancements for Celeste on Windows, maintained by **brg-2000**.
+
+[Download Celeste Pack 1.0.0](https://github.com/brg-2000/waku-ports/releases/tag/celeste-pack-v1.0.0)
+
+[English documentation](celeste-pack/README.md) | [Documentation francaise](celeste-pack/README.fr.md)
+
+## Main enhancements
+
+- French localization
+- Sidebar favorites and improved application grouping
+- Fullscreen management
+- Calendar and agenda
+- Wi-Fi controls and Windows Settings
+- Synchronized and plain lyrics
+- Deezer album metadata integration
+- Reversible installer
+
+Tested with Waku 0.13.4.0 on Windows 11 x64.
+
+This is an independent community fork. The original project documentation follows below.
+
+---
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/waku-icon-dark.svg">
