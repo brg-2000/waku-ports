@@ -82,7 +82,7 @@ Searcher {
         function onClicked(list: var): void {
             M3VariantsHelpers.closeLauncher(list);
             Colours.flavour = variant;
-            M3VariantsHelpers.applyScheme(Schemes);
+            M3VariantsHelpers.applyScheme(Colours);
             Toaster.toast(Tr.tr("Scheme variant changed"), name, "colors", Toast.Info, 2500);
         }
     }

@@ -3,65 +3,47 @@ pragma Singleton
 import QtQuick
 import "TrHelpers.js" as TrHelpers
 
-// Port of upstream Tr (TranslatorInternal in C++). The port has no translation catalogues, so
-// every lookup is the identity: tr("x") is "x". The `%1` placeholders stay in the string for the
-// caller's `.arg()`, except in mark()/markN(), which take their arguments like upstream and
-// substitute them.
 QtObject {
     id: root
-
-    // Never changes; upstream bumps this when the language changes. CUtils.dependency(Tr.__trsChanged)
     final property bool __trsChanged: false
-
-    readonly final property var supportedLanguages: ["en"]
-    final property string language: ""
+    readonly final property var supportedLanguages: ["en", "fr"]
     readonly final property var locale: Qt.locale()
+    readonly final property bool french: locale.name.toLowerCase().indexOf("fr") === 0
+    readonly final property string language: french ? "fr" : "en"
 
     function formatDateTime(date: date, fmt: var): string {
         return date.toLocaleString(locale, fmt);
     }
-
     function _subst(text: string, args: var): string {
         return TrHelpers.substitute(text, args);
     }
-
     function _plural(text: string, plural: string, n: int): string {
-        return (n === 1 ? text : plural).replace("%n", String(n));
+        return tr((french ? (n === 0 || n === 1) : n === 1) ? text : plural).replace("%n", String(n));
     }
-
     function tr(text: string): string {
-        return text;
+        return TrHelpers.translate(text, french);
     }
-
     function trCtx(text: string, context: string): string {
-        return text;
+        return tr(text);
     }
-
     function trN(text: string, plural: string, n: int): string {
         return _plural(text, plural, n);
     }
-
     function trCtxN(text: string, plural: string, n: int, context: string): string {
         return _plural(text, plural, n);
     }
-
     function trMarked(text: string): string {
-        return text;
+        return tr(text);
     }
-
-    // Marks a string for translation where it is declared, translated later by trMarked().
     function mark(text: string, args: var): string {
-        return _subst(text, args);
+        return _subst(tr(text), args);
     }
-
     function markCtx(text: string, context: string, args: var): string {
-        return _subst(text, args);
+        return _subst(trCtx(text, context), args);
     }
-
     function markN(text: string, plural: string, n: int, args: var): string {
         return _subst(_plural(text, plural, n), args);
     }
-
     function markCtxN(text: string, plural: string, n: int, context: string, args: var): string {
         return _subst(_plural(text, plural, n), args);
     }

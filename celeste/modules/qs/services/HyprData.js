@@ -60,6 +60,7 @@ function windowsOf(root, monIdx, wsIdx, wsActive, desktopHwnds) {
             progress: row.progress ?? 0,
             iconUrl: row.iconUrl ?? "",
             icon: icon,
+            nativeAppId: row.nativeAppId ?? "",
             appClass: name,
             windowClass: h.windowClass,
             fullscreen: 0
@@ -312,6 +313,7 @@ function updateRows(root, rows) {
             known[o.key.slice(2)] = {
                 title: o.title,
                 exe: o.exe,
+                nativeAppId: o.uniqueId,
                 iconUrl: o.iconUrl,
                 minimized: o.minimized,
                 progressState: o.progressState,

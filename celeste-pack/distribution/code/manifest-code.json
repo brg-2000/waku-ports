@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "package": "Celeste-Pack",
+  "version": "1.0.0-rc1",
+  "scope": "code-only",
+  "status": "candidate-pending-local-hash-verification",
+  "reference": {
+    "repository": "https://github.com/JanDeDobbeleer/waku-ports",
+    "commit": "ab6a4970e87b80f33adb90730635ac0c210569e8",
+    "port": "celeste",
+    "testedWakuVersion": "0.13.4.0"
+  },
+  "files": [
+    {
+      "path": "modules/Celeste/Config/GlobalConfig.qml",
+      "operation": "replace",
+      "originalSha256": "1E9718037E2734884E9A73D7125C76D8B72F647E575196178711591A153AE9D5",
+      "payloadSha256": "9ED01188ED96F298A398D475AADFB6DB4C86D61F7F378E3B9554ADD6AB2B9868",
+      "payloadSizeBytes": 30383
+    },
+    {
+      "path": "modules/Celeste/I18n/Tr.qml",
+      "operation": "replace",
+      "originalSha256": "9D076985AC970A5FAB8988A3029CB08C2B685BC6EE7D22EAB1B4FCA0F8ECB409",
+      "payloadSha256": "A9B718EFAF9B657AE5B3BD99FEA1F254E714252814B9B9ADB189BD06A4E2AFEF",
+      "payloadSizeBytes": 1847
+    },
+    {
+      "path": "modules/Celeste/I18n/TrHelpers.js",
+      "operation": "replace",
+      "originalSha256": "4DDD5981EC3077C417B7AAE532D5A311DF1024EA4D293B9EAA81869CC47727CE",
+      "payloadSha256": "AB9B0A8166F98445BF1D10B5347075A2224CBC4BEC66DE6FB57BDFD792C02D44",
+      "payloadSizeBytes": 10846
+    },
+    {
+      "path": "modules/Celeste/Services/Lyrics.qml",
+      "operation": "replace",
+      "originalSha256": "B3B087BAC8B63366C57DBCC1FE661AD786457EAD1923BB507ACB6FA73C0A73C9",
+      "payloadSha256": "B9C324EAE20333F768888105DD32DF73A2DB29F6041B686DAB66928ABF8D4736",
+      "payloadSizeBytes": 7287
+    },
+    {
+      "path": "modules/Celeste/Services/LyricsHelpers.js",
+      "operation": "replace",
+      "originalSha256": "B759CC80ACE1DBE105F17F2788C8F425297E7DE1403B85C8783805150345C138",
+      "payloadSha256": "3A801CACF623EE3451473A036FB2546A47AA35C33190EF2908AA37A26EFC022D",
+      "payloadSizeBytes": 3587
+    },
+    {
+      "path": "modules/qs/daemons/BatteryMonitorHelpers.js",
+      "operation": "replace",
+      "originalSha256": "E39DE42419817AAD1A545C563D0BFC281A5CE8CE8085CBE817F8741EDB463B86",
+      "payloadSha256": "9EF5BDA2509FF3BEF15FD0F91171BB1E7DC54891FE933361B0DE627873FFCE4D",
+      "payloadSizeBytes": 1243
+    },
+    {
+      "path": "modules/qs/modules/bar/Bar.qml",
+      "operation": "replace",
+      "originalSha256": "36F77682DB57F1B485CE64D45EBE870B2356AF753EB45FDE3AC25FF330FE2B05",
+      "payloadSha256": "C8F553800801359F2D6320F54B76E0D1059727C7DE20459561B117F99451339C",
+      "payloadSizeBytes": 7238
+    },
+    {
+      "path": "modules/qs/modules/bar/BarHelpers.js",
+      "operation": "replace",
+      "originalSha256": "2B3AC9AA4A43CE185BA2C85D7431B87ED9205373E1EDFA49C7989716ED1CD5F3",
+      "payloadSha256": "FD4AFA3F1019F4A617424181385B2A48FE98170CF5E43A1CCAEC874B8CFA607A",
+      "payloadSizeBytes": 6780
+    },
+    {
+      "path": "modules/qs/modules/bar/components/AppsData.js",
+      "operation": "replace",
+      "originalSha256": "5A6F03CCB43533A766B090F69CE88BB3D17FEAA07247B3D45C8B0D2720565246",
+      "payloadSha256": "963BF94D6C4DE7C29CD2CE27F90CBEAC7CC67B4289A1BBC3E68166B01007A243",
+      "payloadSizeBytes": 7352
+    },
+    {
+      "path": "modules/qs/modules/bar/components/AppsList.qml",
+      "operation": "replace",
+      "originalSha256": "F9414563DE575792D6D8B7921F45955A69114018FA9B802BFAF2846D3199E030",
+      "payloadSha256": "E7B5808697A1E9F828F855DCF1BBBDF29263AE09828E0B51C52F6297C2F16532",
+      "payloadSizeBytes": 16488
+    },
+    {
+      "path": "modules/qs/modules/bar/components/PinnedApps.qml",
+      "operation": "add",
+      "originalSha256": null,
+      "payloadSha256": "D1F8D5BC58EF64FA187235D0067D732C755405363E3E0D9E790FBC91A415010E",
+      "payloadSizeBytes": 1783
+    },
+    {
+      "path": "modules/qs/modules/bar/popouts/AppMenu.qml",
+      "operation": "add",
+      "originalSha256": null,
+      "payloadSha256": "4041942260AC100CDB9F5AE4F05B6B4156CC2F80AEF4C667E190C02F1C47329B",
+      "payloadSizeBytes": 1597
+    },
+    {
+      "path": "modules/qs/modules/bar/popouts/Content.qml",
+      "operation": "replace",
+      "originalSha256": "BF0420359A6911BB4894BA4E7AC3497768244002952C332BF37306A4D2DD6AC6",
+      "payloadSha256": "B4A25052AF5F1961652439AEFCBB276EC2C8960DC747B75F5213011D066E4BE3",
+      "payloadSizeBytes": 5907
+    },
+    {
+      "path": "modules/qs/modules/bar/popouts/PopoutState.qml",
+      "operation": "replace",
+      "originalSha256": "3D63490455FB1D847757B7F4DEC66F44B3D95CEA08170FD15C304EBE96500EAE",
+      "payloadSha256": "7E5E5E2DFEA248FE5059BE8438E9A370879245F95C5992D569D856EA9B45A745",
+      "payloadSizeBytes": 318
+    },
+    {
+      "path": "modules/qs/modules/bar/popouts/Wrapper.qml",
+      "operation": "replace",
+      "originalSha256": "D9A4C6EE49E2338017A3961C2AFD492060B6089FD84EA54D79B3F524BB8ADB9C",
+      "payloadSha256": "76DCDD5ACC5A7A7A90F8438E7356A3722AA494D39C6895F84CAE0108D6A2F468",
+      "payloadSizeBytes": 5528
+    },
+    {
+      "path": "modules/qs/modules/dashboard/dash/Calendar.qml",
+      "operation": "replace",
+      "originalSha256": "7556934BABAC781B25B47CC8F0CC663296D325CCFF563CD9AB4D4E4A04DEAE16",
+      "payloadSha256": "7AD1FAD0A5AE338F5851D24292F43F17332916E62ADFE394EFCACC0B11187E71",
+      "payloadSizeBytes": 12726
+    },
+    {
+      "path": "modules/qs/modules/dashboard/dash/Media.qml",
+      "operation": "replace",
+      "originalSha256": "1FED47790E363B35C07ED6349705497865DA2758EE724309A07E8BD59582DD38",
+      "payloadSha256": "EC8E31BA5262A1E4BDCB0262F219602DA9000155C8BC2DAAAB20A7C200342E5F",
+      "payloadSizeBytes": 5341
+    },
+    {
+      "path": "modules/qs/modules/dashboard/media/Details.qml",
+      "operation": "replace",
+      "originalSha256": "F49F3B8BC0BD3E74B78DAAF2DD72FFA2EF462A6BD52B2C7C1A83D4488A39EFB1",
+      "payloadSha256": "8221F6F80AE4565052E5C075A6C52F0BFF47F9B8123C0BA8F8F85D64982983AC",
+      "payloadSizeBytes": 6179
+    },
+    {
+      "path": "modules/qs/modules/dashboard/media/LyricList.qml",
+      "operation": "replace",
+      "originalSha256": "0FA9566354F92F8A895F25CF7237241C99810DA106328FC824BFDD7BA6176876",
+      "payloadSha256": "84B8E07ABCDDF8EDEF0657E637883B4C5F193C3E142B5D8F0F047AB2674CAA88",
+      "payloadSizeBytes": 11316
+    },
+    {
+      "path": "modules/qs/modules/drawers/ContentWindow.qml",
+      "operation": "replace",
+      "originalSha256": "41F5F7EA2E18158A0D48E5F8C72FB18B10C4E05CA29EC6EEEA425660636A56B6",
+      "payloadSha256": "DD2D8CDB44B5B65DB2BDED465189A3F3B3F9C712D90CB5550E88C67063EE3763",
+      "payloadSizeBytes": 24365
+    },
+    {
+      "path": "modules/qs/modules/drawers/Interactions.qml",
+      "operation": "replace",
+      "originalSha256": "2C5013F04C74C714AC9A42794AC0E47B55693793037DDA79CF0D2DC0EB8098D4",
+      "payloadSha256": "916B5823990C79AF5DDBA1393B2707032E3FF119CE573DE71F62A09D23FD61DF",
+      "payloadSizeBytes": 18190
+    },
+    {
+      "path": "modules/qs/modules/launcher/items/AppItem.qml",
+      "operation": "replace",
+      "originalSha256": "E5B8603D07F45E93267247E24AAAA80F5F3C830FC913F2B198F310AA2FB3AD8A",
+      "payloadSha256": "6F44D7D7F3244BAE6A82ECC74D01A8E59DC36CEC3578C2896030FC31E6BA6279",
+      "payloadSizeBytes": 3567
+    },
+    {
+      "path": "modules/qs/modules/launcher/services/Apps.qml",
+      "operation": "replace",
+      "originalSha256": "FB2C1F84E59F8B5EB728AD4C2F533A4B58F9D7E41C44F306D7067F05E6E50F02",
+      "payloadSha256": "582100613559CF0BCF21CA2893D41ED5AEE5F5F786B497A13D6CDC32104C4E0C",
+      "payloadSizeBytes": 2440
+    },
+    {
+      "path": "modules/qs/modules/launcher/services/ActionsHelpers.js",
+      "operation": "replace",
+      "originalSha256": "251B7639D5EFDA4EA632C3B5DFC1367D3EF9A601A8DDC2A8B2251D8AEEC10059",
+      "payloadSha256": "467F40EE972E4339981469F50759003BF5A275B5804821D24951B25D870EC746",
+      "payloadSizeBytes": 3328
+    },
+    {
+      "path": "modules/qs/modules/launcher/services/M3Variants.qml",
+      "operation": "replace",
+      "originalSha256": "11D6BF677EF22AC672E06B35A559BDCA50EBD8FF6402CB2C2ACB6F586D16317B",
+      "payloadSha256": "4F26CB609642328CF0DB22F04624BA425957CAC7B9DF9D0585D08579970FEECE",
+      "payloadSizeBytes": 3247
+    },
+    {
+      "path": "modules/qs/modules/launcher/services/M3VariantsHelpers.js",
+      "operation": "replace",
+      "originalSha256": "934BF90E3A0D62BFD7BD6DFFBA58A79C08BE0E4D5F8C9756AF750DF948DFF315",
+      "payloadSha256": "49ED2AD6B7702489C7C1273E0E4F8A129D1236CCE6F6A840BDA523CCBEBE716C",
+      "payloadSizeBytes": 147
+    },
+    {
+      "path": "modules/qs/modules/utilities/cards/Toggles.qml",
+      "operation": "replace",
+      "originalSha256": "E56B0D1507D586F74C1DB573FC9DFB79F68067B784EC8D33CFE3BB094F150F73",
+      "payloadSha256": "0F39F2026553B7B852F857CC5492CCA4BE7BA6258FD9FB99B0D67375EAD32195",
+      "payloadSizeBytes": 6487
+    },
+    {
+      "path": "modules/qs/modules/utilities/cards/TogglesHelpers.js",
+      "operation": "replace",
+      "originalSha256": "9DF5B3DDBBBE0FA934E84A1DF963AECF2D72D48935375E46C9A10B513555275C",
+      "payloadSha256": "53D4279DD3C1271FC680432F09431E9007EAFFBFAACA42ECA7BA4060BA24BAD2",
+      "payloadSizeBytes": 907
+    },
+    {
+      "path": "modules/qs/services/Agenda.qml",
+      "operation": "add",
+      "originalSha256": null,
+      "payloadSha256": "5BD7CE000C0FD34B4C306D7AF606959AE4B19A63434D3199C6A3623DB7A382D2",
+      "payloadSizeBytes": 1407
+    },
+    {
+      "path": "modules/qs/services/AgendaHelpers.js",
+      "operation": "add",
+      "originalSha256": null,
+      "payloadSha256": "E959A6C35C4376B04D324840319945F5A419613C11ECB4FF3835F7307D21A3D4",
+      "payloadSizeBytes": 7361
+    },
+    {
+      "path": "modules/qs/services/Fullscreen.qml",
+      "operation": "add",
+      "originalSha256": null,
+      "payloadSha256": "C8CD4BDFABEC0B5928CA05383338FF59DEDA3DFCDC967FA73204DFD53123D38F",
+      "payloadSizeBytes": 1020
+    },
+    {
+      "path": "modules/qs/services/HyprData.js",
+      "operation": "replace",
+      "originalSha256": "3D705C8C9373C62E4F107726A1C4DA381539A7A3E115F341CD0BD8CC2E85B1A5",
+      "payloadSha256": "2A6DDB137D1D7E1C38259675740F563A4B6B4908E6B72EDDB4DD6FBEEC9484ED",
+      "payloadSizeBytes": 14753
+    },
+    {
+      "path": "modules/qs/services/HyprToplevel.qml",
+      "operation": "replace",
+      "originalSha256": "7EBD101451D72581B45D740C8B304C5127102DE71DF60B2F8DA69BA5966CA524",
+      "payloadSha256": "C7109C7AC934F215CE961234925AC4558A1421F3EC448F7321F99FA5A61B5995",
+      "payloadSizeBytes": 792
+    },
+    {
+      "path": "modules/qs/services/MediaBridge.qml",
+      "operation": "add",
+      "originalSha256": null,
+      "payloadSha256": "6DC53FF1A643DBA3730C5285D960BD1D909FE64F45D842BEA45E3ED3186DB5F4",
+      "payloadSizeBytes": 2949
+    },
+    {
+      "path": "modules/qs/services/qmldir",
+      "operation": "replace",
+      "originalSha256": "3292B093D1285132CBBF2EE7116763D92B38B5E90EBF8DD913C4119645AF27DC",
+      "payloadSha256": "28B7FBDDF509453476ECBE76670CA6EDFA6EF4C3C28D759FC86893CBEAD4D0A9",
+      "payloadSizeBytes": 950
+    },
+    {
+      "path": "shell.qml",
+      "operation": "replace",
+      "originalSha256": "819A6F19BB78F645A0C6C75D6696E04B24E7B6C10789B066ABA14CEB80F17FFC",
+      "payloadSha256": "054BC586CC0040D33E4358714D8A8676010ACF0A3117964F3CB26CFD0F3F7E21",
+      "payloadSizeBytes": 1336
+    }
+  ],
+  "exclusions": [
+    "config/shell.json",
+    "logs",
+    "private agenda data",
+    "native components (separate installer)",
+    "browser extension (separate signed XPI)",
+    "intermediate backups and diagnostics"
+  ],
+  "publicationReview": [
+    "Before public redistribution: include applicable upstream licenses and notices, and document the separate LRCLIB, agenda and MediaBridge data flows."
+  ]
+}

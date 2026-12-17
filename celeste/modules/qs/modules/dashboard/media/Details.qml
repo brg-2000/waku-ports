@@ -56,7 +56,7 @@ ColumnLayout {
 
     StyledText {
         Layout.fillWidth: true
-        text: Players.active?.trackAlbum || Tr.tr("Unknown album")
+        text: MediaBridge.albumFor(Players.active) || Tr.tr("Unknown album")
         color: Colours.palette.m3secondary
         font: Tokens.font.title.medium
         elide: Text.ElideRight

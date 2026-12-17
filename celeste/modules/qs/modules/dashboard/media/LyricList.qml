@@ -16,19 +16,41 @@ import "LyricListHelpers.js" as LyricListHelpers
 Item {
     id: root
 
-    // Funny binding hack to make lyrics update
-    readonly final property var _: {
-        const p = Players.active;
-        if (p)
-            Lyrics.setTrack(p.trackArtist, p.trackTitle, p.trackAlbum, p.length);
+    readonly property var trackPlayer: Players.active
+
+    readonly property string currentTrackArtist: trackPlayer ? (trackPlayer.trackArtist || "") : ""
+    readonly property string currentTrackTitle: trackPlayer ? (trackPlayer.trackTitle || "") : ""
+    readonly property string currentTrackAlbum: MediaBridge.albumFor(trackPlayer)
+    readonly property real currentTrackDuration: trackPlayer ? trackPlayer.length : 0
+
+    function updateLyricsTrack(): void {
+        if (trackPlayer && currentTrackTitle)
+            Lyrics.setTrack(
+                currentTrackArtist,
+                currentTrackTitle,
+                currentTrackAlbum,
+                currentTrackDuration
+            );
         else
             Lyrics.clearTrack();
     }
 
-    function activeLyricIndex(): int { return Lyrics.indexForTime(LyricListHelpers.position(Players.active)); }
+    function scheduleLyricsUpdate(): void {
+        Qt.callLater(root.updateLyricsTrack);
+    }
+
+    onTrackPlayerChanged: scheduleLyricsUpdate()
+    onCurrentTrackArtistChanged: scheduleLyricsUpdate()
+    onCurrentTrackTitleChanged: scheduleLyricsUpdate()
+    onCurrentTrackAlbumChanged: scheduleLyricsUpdate()
+    onCurrentTrackDurationChanged: scheduleLyricsUpdate()
+
+    Component.onCompleted: scheduleLyricsUpdate()
+
+    function activeLyricIndex(): int { return Lyrics.mode === "synced" ? Lyrics.indexForTime(LyricListHelpers.position(Players.active)) : -1; }
 
     readonly final property real fadeAmount: 0.1
-    final property list<string> lyricList: Lyrics.lyrics
+    final property list<string> lyricList: Lyrics.mode === "synced" ? Lyrics.lyrics : []
 
     layer.enabled: true
     layer.effect: Mask {
@@ -67,13 +89,17 @@ Item {
 
     state: {
         if (Lyrics.hasLyrics)
-            return "hasLyrics";
+            return Lyrics.mode === "plain" ? "plainLyrics" : "hasLyrics";
         if (Lyrics.loading)
             return "loading";
         return "noLyrics";
     }
 
     states: [
+        State {
+            name: "plainLyrics"
+            PropertyChanges { loadingIndicator.opacity: 0; lyrics.opacity: 0; noLyrics.opacity: 0 }
+        },
         State {
             name: "loading"
 
@@ -221,6 +247,37 @@ Item {
         }
     }
 
+    ColumnLayout {
+        anchors.fill: parent
+        visible: root.state === "plainLyrics"
+        spacing: Tokens.spacing.small
+        StyledText {
+            Layout.alignment: Qt.AlignHCenter
+            text: Tr.tr("Unsynchronized lyrics")
+            color: Colours.palette.m3onSurfaceVariant
+            font: Tokens.font.body.medium
+        }
+        Flickable {
+            id: plainScroll
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            clip: true
+            contentWidth: width
+            contentHeight: plainText.implicitHeight
+            boundsBehavior: Flickable.StopAtBounds
+            StyledText {
+                id: plainText
+                width: plainScroll.width
+                text: Lyrics.mode === "plain" ? Lyrics.lyrics.join("\n") : ""
+                textFormat: Text.PlainText
+                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                color: Colours.palette.m3onSurface
+                font: Tokens.font.body.medium
+                onTextChanged: plainScroll.contentY = 0
+            }
+        }
+    }
+
     StyledListView {
         id: lyrics
 
@@ -244,7 +301,8 @@ Item {
 
         spacing: Tokens.spacing.small
         opacity: 0
-        enabled: opacity > 0
+        visible: Lyrics.mode === "synced" && root.state === "hasLyrics"
+        enabled: visible && opacity > 0
 
         delegate: StyledText {
             id: lyric
@@ -298,6 +356,7 @@ Item {
     }
 
     Behavior on lyricList {
+        enabled: Lyrics.mode === "synced" && root.state === "hasLyrics"
         SequentialAnimation {
             Anim {
                 target: lyrics

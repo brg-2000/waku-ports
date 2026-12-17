@@ -24,6 +24,7 @@ Item {
     readonly final property Item current: (contentItem.item as Content)?.current ?? null
     readonly final property bool isDetached: detachedMode.length > 0
 
+    property alias appMenuData: popoutState.appMenuData
     property alias currentName: popoutState.currentName
     property alias hasCurrent: popoutState.hasCurrent
     final property real currentCenter

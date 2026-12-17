@@ -1,8 +1,21 @@
 .pragma library
 
+function actionValues(launcher) {
+    const actions = launcher.actions;
+    if (!actions)
+        return [];
+    if (typeof actions.length === "number")
+        return actions;
+    const values = actions.values;
+    if (values && typeof values !== "function" &&
+        typeof values.length === "number")
+        return values;
+    return [];
+}
+
 function visibleActions(launcher) {
     const result = [];
-    const values = launcher.actions.values || [];
+    const values = actionValues(launcher);
     for (let i = 0; i < values.length; i++) {
         const action = values[i];
         if (action.enabled && (launcher.enableDangerousActions || !action.dangerous) && !(action.command || []).includes("nexus"))
@@ -13,7 +26,7 @@ function visibleActions(launcher) {
 
 function invoke(name, launcher, rows) {
     const wanted = name.toLowerCase();
-    const values = launcher.actions.values || [];
+    const values = actionValues(launcher);
     let config = null;
     for (let i = 0; i < values.length; i++) {
         const action = values[i];

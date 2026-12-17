@@ -87,7 +87,7 @@ ColumnLayout {
         id: repeater
 
         model: ScriptModel {
-            values: BH.enabledEntries(Config.bar.entries)
+            values: BH.enabledEntries(Config.bar.entries).filter(e => BH.field(e, "id") !== "pinnedApps")
         }
 
         DelegateChooser {
@@ -130,6 +130,15 @@ ColumnLayout {
 
                         objectName: "taskbarLayoutButton"
                         Component.onCompleted: root.layoutItem = btn
+                    }
+                }
+            }
+            DelegateChoice {
+                roleValue: "pinnedApps"
+                delegate: EntryWrapper {
+                    visible: pinned.implicitHeight > 0
+                    PinnedApps {
+                        id: pinned
                     }
                 }
             }

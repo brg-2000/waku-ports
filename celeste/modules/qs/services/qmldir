@@ -23,3 +23,7 @@ singleton UtilitiesActions 1.0 UtilitiesActions.qml
 AccessPoint 1.0 AccessPoint.qml
 EthernetDevice 1.0 EthernetDevice.qml
 CheckTimer 1.0 CheckTimer.qml
+singleton Agenda 1.0 Agenda.qml
+
+singleton Fullscreen 1.0 Fullscreen.qml
+singleton MediaBridge 1.0 MediaBridge.qml

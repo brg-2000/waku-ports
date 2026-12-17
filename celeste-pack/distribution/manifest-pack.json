@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "status": "validated-release",
+  "architecture": "win-x64",
+  "testedEngine": "0.13.4.0",
+  "testedPortReference": "ab6a4970e87b80f33adb90730635ac0c210569e8",
+  "components": [
+    {
+      "path": "code/manifest-code.json",
+      "sha256": "B20905E0F9EA4C607112313457FDA9D70C5019AD8FA6C06A1633D9FE8CF92C36",
+      "files": 36
+    },
+    {
+      "path": "native/inventaire-natif.json",
+      "sha256": "7A20FA83772FB2337A27854B5D8872DD8F17AA414ADEDA30D492E78CFBEF55B0",
+      "files": 7
+    },
+    {
+      "path": "extension/Celeste-Media-Bridge-1.0.0.xpi",
+      "sha256": "6E3048E6CEB64660349F71E51C77714775C3FAACEEE66798FDE4A85CFDFE681E"
+    },
+    {
+      "path": "Celeste-Pack.ps1",
+      "sha256": "15AE91FE29887EB93723BFDBB890DBFF5679F13FE56634DE8E2C3BD488B42CA4"
+    },
+    {
+      "path": "licenses/manifest-licenses.json",
+      "sha256": "69A9C8971F24DA198E5FBC64CF24A9C31E0620C841D814C7457C29FEEDDB3980",
+      "files": 12
+    }
+  ],
+  "operations": {
+    "code": 36,
+    "native": 7,
+    "config": 1,
+    "registry": 1,
+    "browserExtension": "manual-signed-xpi-install"
+  },
+  "publicationStatus": "release-ready"
+}

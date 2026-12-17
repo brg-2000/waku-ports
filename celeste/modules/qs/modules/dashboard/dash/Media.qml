@@ -95,7 +95,7 @@ Item {
 
         animate: true
         horizontalAlignment: Text.AlignHCenter
-        text: (Players.active?.trackAlbum ?? Tr.tr("No media")) || Tr.tr("Unknown album")
+        text: Players.active ? (MediaBridge.albumFor(Players.active) || Tr.tr("Unknown album")) : Tr.tr("No media")
         color: Colours.palette.m3outline
         font: Tokens.font.body.small
 

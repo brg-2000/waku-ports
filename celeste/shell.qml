@@ -15,7 +15,10 @@ import waku.services as S
 ShellRoot {
     id: root
 
+maximizedAutoHideEnabled: false
+
     Component.onCompleted: {
+        Fullscreen;
         // Force certain singletons to load on shell init instead of lazily
         Notifs;
         Players;

@@ -1,5 +1,5 @@
 .pragma library
 
-function applyScheme(schemes) { schemes.apply(); }
+function applyScheme(colours) { colours.regenerate(false); }
 
 function closeLauncher(list) { list.screenState.launcher = false; }

@@ -2,6 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
+import Quickshell.Io
 import Quickshell.Bluetooth
 import Celeste.Components
 import Celeste.Config
@@ -50,6 +52,34 @@ StyledRect {
         }
     }
 
+    Process {
+        id: wifiProcess
+
+        command: [
+            Quickshell.shellDir + "/tools/wifi/CelesteWifi.exe",
+            "toggle"
+        ]
+
+        stdout: StdioCollector {
+            onStreamFinished: {
+                console.log("CELESTE_WIFI | " + text.trim());
+            }
+        }
+
+        stderr: StdioCollector {
+            onStreamFinished: {
+                if (text.trim().length > 0)
+                    console.warn("CELESTE_WIFI | " + text.trim());
+            }
+        }
+
+        onExited: (exitCode, exitStatus) => {
+            if (exitCode !== 0 || exitStatus !== 0)
+                console.warn("CELESTE_WIFI | exit=" + exitCode
+                    + " status=" + exitStatus);
+        }
+    }
+
     component QuickToggleRow: ButtonRow {
         property alias model: repeater.model
 
@@ -66,10 +96,12 @@ StyledRect {
                     roleValue: "wifi"
                     delegate: Toggle {
                         icon: "wifi"
-                        // waku gap: Nmcli.enableWifi is a no-op (no radio switch), so show the state only.
-                        enabled: false
+                        enabled: !wifiProcess.running
                         checked: Nmcli.wifiEnabled
-                        onClicked: Nmcli.toggleWifi(null)
+                        onClicked: {
+                            if (!wifiProcess.running)
+                                wifiProcess.running = true;
+                        }
                     }
                 }
                 DelegateChoice {
@@ -102,9 +134,10 @@ StyledRect {
                         icon: "settings"
                         inactiveOnColour: Colours.palette.m3onSurfaceVariant
                         isToggle: false
-                        // waku gap: no settings window (qs.modules.nexus is not ported yet).
-                        enabled: false
-                        onClicked: root.screenState.utilities = false
+                        onClicked: {
+                            root.screenState.utilities = false;
+                            UtilitiesActions.launch("settings");
+                        }
                     }
                 }
                 DelegateChoice {

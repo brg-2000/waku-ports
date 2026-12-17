@@ -1,7 +1,7 @@
 .pragma library
 
 function quickToggles(toggleConfig, vpnProviderSelected) {
-    const values = toggleConfig.values;
+    const values = Array.from(toggleConfig.values && typeof toggleConfig.values !== "function" ? toggleConfig.values : toggleConfig);
     const visible = [];
     const seenIds = new Set();
     for (let i = 0; i < values.length; i++) {

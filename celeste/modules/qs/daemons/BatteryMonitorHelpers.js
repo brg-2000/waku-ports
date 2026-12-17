@@ -1,7 +1,7 @@
 .pragma library
 
 function sortWarnLevels(config) {
-    const levels = config.values.slice();
+    const levels = Array.from(config.values && typeof config.values !== "function" ? config.values : config).slice();
     levels.sort(function(a, b) { return a.level - b.level; });
     return levels;
 }

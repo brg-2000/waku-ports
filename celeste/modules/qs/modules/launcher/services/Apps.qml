@@ -10,6 +10,31 @@ import "AppsHelpers.js" as AppsHelpers
 Searcher {
     id: root
 
+    function toggleFavourite(entryId: string): void {
+        if (!entryId)
+            return;
+        const patterns = GlobalConfig.launcher.favouriteApps;
+        const next = [];
+        const exact = "^" + entryId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$";
+        let found = false;
+        for (let i = 0; i < patterns.length; i++) {
+            const pattern = patterns[i];
+            let matches = false;
+            try { matches = new RegExp(pattern).test(entryId); } catch (e) {}
+            if (matches) {
+                found = true;
+                if (pattern !== exact)
+                    next.push("^(?!" + exact + ")[\\s\\S]*?(?:" + pattern + ")");
+            } else {
+                next.push(pattern);
+            }
+        }
+        if (!found)
+            next.push(exact);
+        GlobalConfig.launcher.favouriteApps = next;
+        GlobalConfig.save();
+    }
+
     function launch(entry: var): void {
         const uri = AppsHelpers.settingsUri(entry);
         if (uri !== "") {

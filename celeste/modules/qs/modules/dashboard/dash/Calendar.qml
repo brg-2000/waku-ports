@@ -17,6 +17,21 @@ CustomMouseArea {
 
     required final property ScreenState screenState
 
+    property date selectedDate: new Date()
+    readonly property string selectedKey: selectedDate.getFullYear() + "-" + (selectedDate.getMonth()+1) + "-" + selectedDate.getDate()
+    readonly property var selectedEvents: agendaMonth.details[selectedKey] || []
+    onNonAnimCurrMonthChanged: resetSelection()
+    onNonAnimCurrYearChanged: resetSelection()
+    function resetSelection() {
+        const now = new Date();
+        selectedDate = now.getFullYear() === nonAnimCurrYear && now.getMonth() === nonAnimCurrMonth ? now : new Date(nonAnimCurrYear, nonAnimCurrMonth, 1);
+    }
+    function eventTime(e) {
+        if (e.allDay) return "Toute la journée";
+        const start = Qt.formatTime(new Date(e.start), "HH:mm");
+        return e.end-e.start <= 1 ? start : start + " – " + Qt.formatTime(new Date(e.end), "HH:mm");
+    }
+    readonly property var agendaMonth: Agenda.month(currYear, currMonth)
     final property date currentDate: screenState.dashboardDate
     readonly final property int currMonth: currentDate.getMonth()
     readonly final property int currYear: currentDate.getFullYear()
@@ -158,6 +173,13 @@ CustomMouseArea {
             }
         }
 
+        StyledText {
+            Layout.fillWidth: true
+            text: Agenda.status + (root.agendaMonth.skipped ? " — " + root.agendaMonth.skipped + " entrées non traitées" : "")
+            font: Tokens.font.body.small
+            wrapMode: Text.Wrap
+        }
+
         DayOfWeekRow {
             id: daysRow
 
@@ -202,6 +224,30 @@ CustomMouseArea {
                     implicitWidth: implicitHeight
                     implicitHeight: text.implicitHeight + Tokens.padding.small
 
+                    Rectangle {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.bottom: parent.bottom
+                        width: Tokens.px(4)
+                        height: width
+                        radius: width / 2
+                        color: Agenda.markerColor
+                        visible: !!root.agendaMonth.days[dayItem.model.date.getFullYear() + "-" + (dayItem.model.date.getMonth() + 1) + "-" + dayItem.model.date.getDate()]
+                    }
+
+                    Rectangle {
+                        anchors.fill: parent
+                        color: "transparent"
+                        radius: Tokens.px(5)
+                        border.width: 1
+                        border.color: Colours.palette.m3primary
+                        visible: root.selectedKey === dayItem.model.date.getFullYear() + "-" + (dayItem.model.date.getMonth()+1) + "-" + dayItem.model.date.getDate()
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        enabled: dayItem.model.month === grid.month
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.selectedDate = dayItem.model.date
+                    }
                     StyledText {
                         id: text
 
@@ -250,6 +296,55 @@ CustomMouseArea {
                     colorizationColor: Colours.palette.m3onPrimary
                 }
             }
+        }
+        StyledText {
+            Layout.fillWidth: true
+            text: Qt.formatDate(root.selectedDate, "dd/MM/yyyy") + " — " + root.selectedEvents.length + " RDV affichés"
+            font: Tokens.font.title.small
+        }
+        StyledText {
+            Layout.fillWidth: true
+            visible: root.selectedEvents.length === 0
+            text: "Aucun rendez-vous identifié"
+            font: Tokens.font.body.small
+        }
+        Flickable {
+            Layout.fillWidth: true
+            Layout.preferredHeight: Math.min(eventColumn.implicitHeight, Tokens.px(120))
+            visible: root.selectedEvents.length > 0
+            contentHeight: eventColumn.implicitHeight
+            contentWidth: width
+            clip: true
+            Column {
+                id: eventColumn
+                width: parent.width
+                spacing: Tokens.px(5)
+                Repeater {
+                    model: root.selectedEvents
+                    delegate: Column {
+                        required property var modelData
+                        width: eventColumn.width
+                        StyledText {
+                            width: parent.width
+                            text: parent.modelData.title
+                            textFormat: Text.PlainText
+                            wrapMode: Text.Wrap
+                            font: Tokens.font.body.small
+                        }
+                        StyledText {
+                            width: parent.width
+                            text: root.eventTime(parent.modelData)
+                            color: Colours.palette.m3onSurfaceVariant
+                            font: Tokens.font.body.small
+                        }
+                    }
+                }
+            }
+        }
+        TextButton {
+            Layout.alignment: Qt.AlignHCenter
+            text: "Google Agenda"
+            onClicked: Qt.openUrlExternally("https://calendar.google.com/")
         }
     }
 }

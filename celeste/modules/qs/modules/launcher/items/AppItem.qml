@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Widgets
 import Celeste.Config
 import qs.components
+import qs.components.controls as Controls
 import qs.services
 import qs.utils
 import qs.modules.launcher.services
@@ -14,6 +15,8 @@ Item {
     required final property var modelData
     required final property ScreenState screenState
 
+    readonly property bool pinned: AppListHelpers.isFavourite(root.modelData, GlobalConfig.launcher.favouriteApps, Strings)
+
     implicitHeight: Tokens.sizes.launcher.itemHeight
 
     anchors.left: parent?.left
@@ -23,10 +26,32 @@ Item {
         objectName: "rowClick"
 
         radius: Tokens.rounding.large
-        onClicked: {
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+            if (mouse && mouse.button === Qt.RightButton) {
+                pinMenu.expanded = true;
+                return;
+            }
             Apps.launch(root.modelData);
             root.screenState.launcher = false;
         }
+    }
+
+    Controls.Menu {
+        id: pinMenu
+        attachTo: root
+        attachSideX: Controls.Menu.Right
+        thisSideX: Controls.Menu.Right
+        attachSideY: Controls.Menu.Top
+        thisSideY: Controls.Menu.Top
+        items: [Controls.MenuItem {
+            text: root.pinned ? "Désépingler de la barre latérale" : "Épingler à la barre latérale"
+            icon: root.pinned ? "heart_broken" : "favorite"
+            onClicked: {
+                const entryId = String(root.modelData.id);
+                Qt.callLater(Apps.toggleFavourite, entryId);
+            }
+        }]
     }
 
     Item {
@@ -80,7 +105,7 @@ Item {
             asynchronous: true
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            active: AppListHelpers.isFavourite(root.modelData, GlobalConfig.launcher.favouriteApps, Strings)
+            active: root.pinned
 
             sourceComponent: MaterialIcon {
                 text: "favorite"

@@ -135,7 +135,7 @@ CustomMouseArea {
             if (!utilitiesShortcutActive)
                 screenState.utilities = false;
 
-            if (!popouts.currentName.startsWith("traymenu") || popouts.currentDepth <= 1) {
+            if (popouts.currentName !== "appmenu" && (!popouts.currentName.startsWith("traymenu") || popouts.currentDepth <= 1)) {
                 popouts.hasCurrent = false;
                 barTrayCloseRequested();
             }
@@ -307,6 +307,9 @@ CustomMouseArea {
             // If hovering over utilities area while in shortcut mode, transition to hover control
             utilitiesShortcutActive = false;
         }
+
+        if (popouts.hasCurrent && popouts.currentName === "appmenu")
+            return;
 
         // Show popouts on hover
         if (x < barWidth) {

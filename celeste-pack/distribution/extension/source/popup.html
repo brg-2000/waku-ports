@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Celeste Media Bridge</title><style>body{font:14px system-ui;width:340px;padding:14px;color:#222;background:#fafafa}h1{font-size:18px}article{border-top:1px solid #ccc;padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}button{padding:7px 12px}#status{color:#555}</style><h1>Celeste Media Bridge</h1><p>Transmet automatiquement le titre, l’artiste et l’album des morceaux présents dans les onglets Deezer à la passerelle Celeste sur cet ordinateur. Aucun historique, identifiant de compte ni télémétrie n’est transmis. Désactivez ou retirez l’extension pour arrêter cette transmission. Les dernières métadonnées peuvent rester dans un fichier local, mais Celeste ignore celles qui sont périmées.</p><p id="status">Lecture des métadonnées…</p><div id="results"></div><button id="refresh">Actualiser</button><script src="popup.js"></script><hr>
+<button id="native-test-button" type="button">
+    Tester la passerelle native
+</button>
+<pre id="native-test-result"
+     style="white-space: pre-wrap; overflow-wrap: anywhere;">
+Test non effectue
+</pre>
+<script src="native-test.js"></script>
+<script src="send-metadata.js"></script>
+</html>

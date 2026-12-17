@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
+import qs.modules.launcher.services
 import Celeste.Config
 import qs.components
 import qs.services
@@ -28,7 +30,11 @@ Item {
 
     required final property var bar
 
-    readonly final property var all: Hypr.appGroups
+    readonly final property var all: {
+        const groups = Hypr.appGroups;
+        const pins = AD.favourites(Apps.list, GlobalConfig.launcher.favouriteApps);
+        return AD.merge(groups, pins, Quickshell, Apps.list);
+    }
     readonly final property string focusedAddress: Hypr.focusedHwnd
 
     readonly final property real fullCell: Tokens.sizes.bar.innerWidth
@@ -44,12 +50,31 @@ Item {
     readonly final property real cell: count > 0 ? Math.max(minCell, Math.min(fullCell, (avail + gap) / count - gap)) : fullCell
     readonly final property int capacity: Math.max(1, Math.floor((avail + gap) / (cell + gap)))
     readonly final property bool overflow: count > capacity
-    readonly final property var shown: AD.shown(all, overflow, capacity, focusedAddress)
+    readonly final property var normalShown: AD.shown(all, overflow, capacity, focusedAddress)
+    readonly final property var shown: AD.previewOrder(normalShown, dragId, dragTarget)
+    property string dragId: ""
+    property string dragTarget: ""
+
+    function finishReorder(commit: bool): void {
+        const source = dragId;
+        const target = dragTarget;
+        dragId = "";
+        dragTarget = "";
+        if (!commit || !source || !target || source === target) return;
+        const patterns = AD.reorderedPatterns(Apps.list, GlobalConfig.launcher.favouriteApps, source, target);
+        if (patterns !== null) {
+            GlobalConfig.launcher.favouriteApps = patterns;
+            GlobalConfig.save();
+        }
+    }
 
     // The click handler of every icon (the test IPC calls it too). Returns what happened.
     function clickApp(i: int): string {
-        const g = groupAt(i);
-        return g ? Hypr.clickGroup(g) : "none";
+        const item = shown[i];
+        if (!item) return "none";
+        if (item.group) return Hypr.clickGroup(item.group);
+        if (item.entry) { Apps.launch(item.entry); return "launched"; }
+        return "none";
     }
 
     // Index in `shown` of the group with the focused window, or -1.
@@ -59,7 +84,7 @@ Item {
 
     // The icon of the group with this key, or null.
     function groupAt(i: int): HyprGroup {
-        return AD.groupAt(shown, i);
+        return shown[i]?.group ?? null;
     }
 
     function appForKey(key: string): Item {
@@ -68,7 +93,7 @@ Item {
 
     // The icon under local y, or null.
     function appAt(y: real): Item {
-        return AD.appAt(column, width / 2, y);
+        return dragId ? null : AD.appAt(column, width / 2, y);
     }
     Component.onCompleted: Hypr.barWindow = Window.window
 
@@ -88,9 +113,9 @@ Item {
                 id: app
 
                 required final property int index
-                readonly final property HyprGroup modelData: root.groupAt(index)
+                readonly final property var modelData: root.shown[index] ?? AD.emptyItem()
 
-                readonly final property bool isApp: true
+                readonly final property bool isApp: modelData.group !== null
                 readonly final property int windowCount: AD.windowCount(modelData)
                 readonly final property bool focused: AD.winFocused(modelData, root.focusedAddress)
                 readonly final property bool onActiveWs: AD.onActiveWs(modelData)
@@ -104,7 +129,7 @@ Item {
 
                 width: root.fullCell
                 height: root.cell
-                opacity: hasProgress || busy || ((onActiveWs || focused) && !allMinimized) ? 1 : 0.55
+                opacity: !isApp || hasProgress || busy || ((onActiveWs || focused) && !allMinimized) ? 1 : 0.55
 
                 // A second card behind the icon marks a group.
                 StyledRect {
@@ -144,6 +169,17 @@ Item {
                     asynchronous: true
                     smooth: true
                     mipmap: true
+                }
+
+                StyledRect {
+                    visible: app.isApp && !!app.modelData.entry && !app.allMinimized && !app.hasProgress && !app.busy
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: Math.round(root.cell * 0.06)
+                    implicitWidth: Math.round(root.cell * 0.25)
+                    implicitHeight: Math.max(2, Tokens.px(2))
+                    radius: Tokens.rounding.full
+                    color: app.focused ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
                 }
 
                 // The minimized mark: a short dash below the icon.
@@ -245,14 +281,61 @@ Item {
                 }
 
                 MouseArea {
+                    id: appMouse
                     anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: {
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    preventStealing: true
+                    cursorShape: root.dragId ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                    property string pressedId: ""
+                    property real startY: 0
+                    property bool didDrag: false
+                    onPressed: function(mouse) {
+                        didDrag = false;
+                        pressedId = mouse.button === Qt.LeftButton && app.modelData.entry ? app.modelData.entry.id : "";
+                        startY = appMouse.mapToItem(column, mouse.x, mouse.y).y;
+                    }
+                    onPositionChanged: function(mouse) {
+                        if (!pressedId || !(mouse.buttons & Qt.LeftButton)) return;
+                        const p = appMouse.mapToItem(column, mouse.x, mouse.y);
+                        if (!didDrag && Math.abs(p.y - startY) < Math.max(6, Tokens.px(6))) return;
+                        if (!didDrag) {
+                            didDrag = true;
+                            root.dragTarget = pressedId;
+                            root.dragId = pressedId;
+                            AD.closePopout(root.bar);
+                        }
+                        const i = Math.max(0, Math.min(root.normalShown.length - 1, Math.floor((p.y + root.gap / 2) / (root.cell + root.gap))));
+                        const target = root.normalShown[i];
+                        if (target && target.entry) root.dragTarget = target.entry.id;
+                    }
+                    onReleased: function(mouse) {
+                        if (didDrag) {
+                            const p = appMouse.mapToItem(column, mouse.x, mouse.y);
+                            root.finishReorder(p.x >= -root.fullCell && p.x <= 2 * root.fullCell && p.y >= -root.cell && p.y <= column.height + root.cell);
+                        }
+                        pressedId = "";
+                    }
+                    onCanceled: {
+                        if (didDrag) root.finishReorder(false);
+                        pressedId = "";
+                    }
+                    onClicked: function(mouse) {
+                        if (didDrag) return;
                         // The hover flyout has done its job once an app is chosen. Switching to
                         // a window on another desktop can swallow the hover exit that would
                         // otherwise close it.
                         AD.closePopout(root.bar);
-                        root.clickApp(app.index);
+                        if (mouse.button === Qt.RightButton) {
+                            const item = app.modelData;
+                            const entry = item.entry || AD.entryForGroup(item.group, Apps.list);
+                            root.bar.popouts.appMenuData = { entry: entry, pinned: !!item.entry, group: item.group, name: entry ? entry.name : item.exe };
+                            root.bar.showPopout("appmenu", app);
+                            return;
+                        }
+                        if ((mouse.modifiers & Qt.ShiftModifier) && app.modelData.entry)
+                            Apps.launchNew(app.modelData.entry);
+                        else
+                            root.clickApp(app.index);
                     }
                 }
             }

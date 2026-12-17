@@ -15,6 +15,7 @@ QtObject {
     final property HyprWorkspace workspace: null
     final property string iconUrl: ""
     final property string icon: ""
+    final property string nativeAppId: ""
     final property string appClass: ""
     final property string windowClass: ""
     final property int fullscreen: 0

@@ -1,0 +1,43 @@
+{
+    "SchemaVersion":  1,
+    "VersionPack":  "1.0.0",
+    "ArchitectureCible":  "win-x64",
+    "CelesteWifiAutonome":  true,
+    "Fichiers":  [
+                     {
+                         "Chemin":  "payload\\tools\\fullscreen\\CelesteFullscreen.exe",
+                         "TailleOctets":  6144,
+                         "SHA256":  "4ED50180BDF54687D63FE6FCDA3FBC98C79EEC2DD780866A6048C695A9E937D9"
+                     },
+                     {
+                         "Chemin":  "payload\\tools\\fullscreen\\CelesteFullscreen.cs",
+                         "TailleOctets":  6015,
+                         "SHA256":  "FD901B1317FA72BF3D20C80D11D8039EAB528B92C8C1CD5EFBB84F9F68C0E8EC"
+                     },
+                     {
+                         "Chemin":  "payload\\tools\\wifi\\CelesteWifi.exe",
+                         "TailleOctets":  98955957,
+                         "SHA256":  "EA9D5754A3A1E8386FB7BC6F7A6CCB08C6E9FDD3FD878E0893901FC7AF751E4C"
+                     },
+                     {
+                         "Chemin":  "payload\\tools\\wifi\\CelesteWifi.csproj",
+                         "TailleOctets":  355,
+                         "SHA256":  "C3CDF0D6BF6F251C70654B99BF48A2431145F25DC394A605308E68C67A3BD310"
+                     },
+                     {
+                         "Chemin":  "payload\\tools\\wifi\\Program.cs",
+                         "TailleOctets":  3781,
+                         "SHA256":  "93F15900656901C4DB06CCE87819550B3B7EB255A934FA4E3C0DB8B452E70A5F"
+                     },
+                     {
+                         "Chemin":  "native-host\\CelesteMediaBridge.exe",
+                         "TailleOctets":  11776,
+                         "SHA256":  "B7A5F7E3E0166864DE47ABC4ED4A5F9F1A94835D757D0F8B7FB09C53784723FA"
+                     },
+                     {
+                         "Chemin":  "native-host\\CelesteMediaBridge.cs",
+                         "TailleOctets":  5500,
+                         "SHA256":  "7DDC716FCBB9A6435294CBF22E4C8C8CDF5136CB6BEFA476CB50A892DBA9AA08"
+                     }
+                 ]
+}

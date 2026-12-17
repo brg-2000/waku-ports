@@ -30,7 +30,7 @@ StyledWindow {
     readonly final property HyprMonitor monitor: Hypr.monitorFor(screen)
     readonly final property bool hasSpecialWorkspace: (monitor?.specialName.length ?? 0) > 0
     readonly final property bool hasFullscreenOnNormalWs: Hypr.hasFullscreen(monitor?.activeWorkspace ?? null)
-    readonly final property bool hasFullscreen: root.screenFullscreen || (hasSpecialWorkspace ? Hypr.specialFullscreen(monitor) : hasFullscreenOnNormalWs)
+    readonly final property bool hasFullscreen: Fullscreen.ready && Fullscreen.active
     readonly final property bool barRevealed: hasFullscreen && (barItem.isHovered || panelsItem.popouts.isDetached)
 
     // Port: the panels that close when the user presses Escape, clicks outside them, switches to
@@ -46,6 +46,8 @@ StyledWindow {
         // opened by a click or shortcut (Interactions.dashboardShortcutActive) stays until a click
         // elsewhere dismisses it.
         if ((!conf.dashboard.showOnHover || interactions.dashboardShortcutActive) && s.dashboard && conf.dashboard.enabled)
+            return true;
+        if (panelsItem.popouts.hasCurrent && panelsItem.popouts.currentName === "appmenu")
             return true;
         if (panelsItem.popouts.currentName.startsWith("traymenu") && panelsItem.popouts.currentDepth > 1)
             return true;

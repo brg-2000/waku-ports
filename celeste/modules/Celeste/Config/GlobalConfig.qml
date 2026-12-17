@@ -467,6 +467,10 @@ QtObject {
                 enabled: true
             },
             {
+                id: "pinnedApps",
+                enabled: true
+            },
+            {
                 id: "activeWindow",
                 enabled: true
             },

@@ -1,0 +1,14 @@
+CELESTE PACK 1.0.0 — brg-2000
+
+Version 1.0.0 validee sur la configuration de reference. Lire README.fr.md (francais) ou README.md
+(English) pour les prerequis, le controle, l'installation et la restauration.
+Lire THIRD-PARTY-NOTICES.md et les licences completes. Le parametre
+-AcceptWindowsSdkLicense est requis uniquement pour l'installation apres
+lecture et acceptation des conditions SDK Windows. Check et Uninstall ne
+necessitent pas ce consentement.
+
+Windows x64, PowerShell 5.1 x64, Waku MSIX 0.13.4.0 ; le port Celeste de
+reference est waku-ports ab6a4970e87b80f33adb90730635ac0c210569e8.
+Les contenus fonctionnels sont identiques au RC4.
+Aucun fichier personnel ne doit etre diffuse. Conserver le journal de
+restauration et l'ensemble des licences. Ne jamais modifier le XPI signe.

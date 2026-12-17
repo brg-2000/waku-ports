@@ -44,6 +44,11 @@ Item {
         }
 
         Popout {
+            name: "appmenu"
+            sourceComponent: AppMenu { popouts: root.popouts }
+        }
+
+        Popout {
             name: "appgroup"
             sourceComponent: AppGroup {
                 popouts: root.popouts

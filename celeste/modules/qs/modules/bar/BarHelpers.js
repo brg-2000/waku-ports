@@ -31,7 +31,7 @@ function childNames(items) {
 }
 
 function enabledEntries(entries) {
-    return entries.values.filter(e => e.enabled);
+    return Array.from(entries.values && typeof entries.values !== "function" ? entries.values : entries).filter(e => e.enabled);
 }
 function showPopout(root, popouts, name, child) {
     popouts.currentName = name;
